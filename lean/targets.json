@@ -24,6 +24,30 @@
           "value": "下标加三的二进制表示恰有一个非零数位时，对应项恰为奇数。这个判据无需计算阶乘。"
         }
       },
+      "review": {
+        "boundary_cases": "The first term is the even integer 46200. Exponent two gives index one and the odd term 17325. Every permitted power has value at least four, so natural subtraction is exact.",
+        "correspondence": {
+          "conclusion": "A term is odd exactly when the index is three less than a power of two with exponent at least two.",
+          "correspondence": "The Lean proposition quantifies over all natural indices. Its quotient, oddness predicate, biconditional and existential natural exponent with the stated lower bound match the source.",
+          "definitions": "The numerator is 9979200 times the factorial of four times the index. The denominator is the index factorial times the cube of the factorial of the index plus three.",
+          "hypotheses": "Every nonnegative index is allowed. Exact division for all those indices is established in the cited dossier. The exponent bound belongs to the witness condition.",
+          "reviewer": "site-review-EE44tjcpOay2K-lrGAe9eKCfKaRf9GxCaDbE9YTb4ck",
+          "scope": "The proposition covers the complete parity conjecture. The preceding divisibility assertion supplies the quotient interpretation and is separately attributable to the same OEIS entry.",
+          "source_statement": "The heading of OEIS A361035 defines the sequence and OFFSET starts it at zero. The final sentence of COMMENTS is Peter Bala’s oddness conjecture."
+        },
+        "dependencies": "The target uses Mathlib natural arithmetic and oddness. The fixed Trureturing theorem proves the parity claim, and its companion module establishes exact division for the coefficient and shift used here.",
+        "domains": "Indices are natural numbers including zero. The integer exponents at least two in the source are precisely the permitted natural exponents in Lean.",
+        "evidence": {
+          "audit_sha256": "0ec7f7cc69d335331803e5095942cf2074f7160313a78aea99c899a7e1dbacf5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ca009bc767d393c6f53a1cd930355f0f6555e7b8903d344e2e5ef8945868e13d"
+        },
+        "nonvacuity": "The listed terms at zero and one demonstrate an even term and an odd term. Index one is realized by the least permitted exponent.",
+        "preparer": "site-publication-e2743d4cfe099a3501aaf4f892624f968fcd3ee8",
+        "reviewer": "site-review-EE44tjcpOay2K-lrGAe9eKCfKaRf9GxCaDbE9YTb4ck",
+        "source_sha256": "b98fa17a9b4b749802b0c0c7c5a7eafcea0055ddfecaf00f6720c9a37bdde5a5",
+        "target_digest": "ddd44f8677f11c07288937ac4b2e1b9d505aeffec17ecf200474bfbf30f03840"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "e2743d4cfe099a3501aaf4f892624f968fcd3ee8",
         "sha256": "b98fa17a9b4b749802b0c0c7c5a7eafcea0055ddfecaf00f6720c9a37bdde5a5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ddd44f8677f11c07288937ac4b2e1b9d505aeffec17ecf200474bfbf30f03840"
     }
   }
