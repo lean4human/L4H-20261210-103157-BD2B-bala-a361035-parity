@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index zero the factorials are defined and the quotient is 46200, the first term in the OEIS entry.",
+      "clause": "quotient-definition",
+      "conclusion": "The input to the Lean oddness predicate is the exact quotient defining the indexed term in the source.",
+      "definitions": "The OEIS heading, frozen formula and Lean use coefficient 9979200, the factorial of four times the index, and the product of the index factorial with the cube of the factorial of the index plus three.",
+      "dependencies": "Mathlib supplies factorial and natural division. The companion Trureturing module’s private integrality lemma gives denominator divisibility under the premises discharged for this row.",
+      "hypotheses": "All factorials are over nonnegative integers and the denominator is positive at each index. Divisibility for this coefficient and shift is established in the cited dossier.",
+      "nonvacuity": "The quotient is defined for each natural index. The OEIS data include the values 46200 and 17325 at indices zero and one.",
+      "quantifiers": "The term definition applies to every natural index, the domain of the outer universal quantifier in Lean.",
+      "scope_and_credit": "Peter Bala supplied the defining factorial ratio in A361035. The team dossier explains why the associated quotient is integral for this row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero index is in the domain. Its quotient is the documented positive even value 46200.",
+      "clause": "index-and-exact-division",
+      "conclusion": "The interpretation of the quotient is correct over the full stated domain, including the initial term.",
+      "definitions": "The source uses the exact integer quotient. The fixed divisibility result makes Lean natural division coincide with that quotient for all indices.",
+      "dependencies": "COMMENTS and the first FORMULA identify the companion assertion. The fixed dossier explains exactness, using the private lemma in the companion Lean module.",
+      "hypotheses": "The frozen proposition quantifies over natural indices without an extra premise. The divisibility result instantiates its auxiliary premises at coefficient 9979200 and shift three.",
+      "nonvacuity": "The universal quantifier has actual indices and the positive denominators give defined integer terms at zero, one and every later index.",
+      "quantifiers": "The OEIS offset starts the index at zero and the Lean universal quantifier covers that index and every larger natural index.",
+      "scope_and_credit": "Bala separately stated the divisibility assertion in the preceding paragraph. The fixed dossier derives it, and the frozen parity proposition uses the resulting interpretation of the quotient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero both sides are false. Exponent two first gives index one with the odd term 17325. An exponent lower than two is outside the witness condition.",
+      "clause": "oddness-biconditional",
+      "conclusion": "Lean uses a biconditional. Each odd term has the specified shifted power index, and each such index gives an odd term.",
+      "definitions": "Lean Odd expresses oddness of the exact quotient. The power has base two and uses the same witness that is constrained by the lower bound.",
+      "dependencies": "The fixed Trureturing declaration states the entire equivalence at all natural indices after unfolding its two definitions. The target itself needs Mathlib.",
+      "hypotheses": "The bound of two is a conjunct of the witness condition. It ensures the power is at least four and natural subtraction by three has its ordinary integer meaning.",
+      "nonvacuity": "The odd term at index one provides a witness to the right side and an instance of the left side. The initial even term exhibits the opposite case.",
+      "quantifiers": "For each natural index the equivalence has an existential witness on its right. The witness ranges over natural exponents bounded below by two.",
+      "scope_and_credit": "The last sentence of COMMENTS is Peter Bala’s full parity conjecture for A361035. Trureturing proves both directions for this exact row in the cited theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ca009bc767d393c6f53a1cd930355f0f6555e7b8903d344e2e5ef8945868e13d",
+  "repository": "lean4human/L4H-20261210-103157-BD2B-bala-a361035-parity",
+  "reviewer_operation": "site-review-EE44tjcpOay2K-lrGAe9eKCfKaRf9GxCaDbE9YTb4ck",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS heading fixes the exact factorial ratio and OFFSET gives the domain starting at zero. The frozen manuscript preserves the ratio and states both directions of the final conjecture in English and Chinese. The Lean target carries that same quotient and quantifies over every natural index with the same existential exponent bound. The preceding divisibility assertion supplies exactness for this row and has its own source locator. The fixed Trureturing parity declaration proves the complete conjecture.",
+  "source_digest": "b98fa17a9b4b749802b0c0c7c5a7eafcea0055ddfecaf00f6720c9a37bdde5a5",
+  "target_id": "proposition"
+}

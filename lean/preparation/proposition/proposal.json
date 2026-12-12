@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $n$, define the A361035 term $a(n)$ by\n\n$$\na(n)=\\frac{9979200(4n)!}{n!\\,((n+3)!)^3}.\n$$",
+      "id": "quotient-definition",
+      "lean_fragment": "  ∀ n : ℕ,\n    Odd (9979200 * (4 * n).factorial / (n.factorial * (n + 3).factorial ^ 3)) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence starts at $n=0$. The factorial ratio denotes an exact integer quotient. The comment preceding the parity conjecture poses the divisibility needed for this interpretation. The cited TrureTuring archive gives the divisibility result for this sequence.",
+      "id": "index-and-exact-division",
+      "lean_fragment": "  ∀ n : ℕ,\n    Odd (9979200 * (4 * n).factorial / (n.factorial * (n + 3).factorial ^ 3)) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Peter Bala conjectured that for every such $n$,\n\n$$\na(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad\n\\exists k\\in\\mathbb{Z}_{\\ge 0},\\quad k\\ge 2\\ \\text{and}\\ n=2^k-3.\n$$",
+      "id": "oddness-biconditional",
+      "lean_fragment": "  ∀ n : ℕ,\n    Odd (9979200 * (4 * n).factorial / (n.factorial * (n + 3).factorial ^ 3)) ↔\n      ∃ k : ℕ, 2 ≤ k ∧ n = 2 ^ k - 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e2743d4cfe099a3501aaf4f892624f968fcd3ee8",
+  "reading": {
+    "en": {
+      "contribution": "The proposition captures an exact parity criterion for every index starting at zero. It identifies the odd terms by powers of two with exponent at least two, shifted down by three.",
+      "credit": "Peter Bala posed the conjecture in the comments of OEIS A361035. The fixed Trureturing theorem proves both directions, and the accompanying dossier records why the quotient is integral.",
+      "motivation": "The first terms of Bala’s factorial quotient suggest a simple rule for locating its odd values. The rule tests whether the index plus three has a single nonzero binary digit.",
+      "statement": "For each nonnegative integer $n$, define the A361035 term $a(n)$ by\n\n$$\na(n)=\\frac{9979200(4n)!}{n!\\,((n+3)!)^3}.\n$$\n\nPeter Bala conjectured that for every such $n$,\n\n$$\na(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad\n\\exists k\\in\\mathbb{Z}_{\\ge 0},\\quad k\\ge 2\\ \\text{and}\\ n=2^k-3.\n$$",
+      "title": "Peter Bala’s parity conjecture for OEIS A361035"
+    },
+    "zh": {
+      "contribution": "该命题给出从零开始的每个下标所对应项的精确奇偶性判据。奇数项下标恰为指数至少为二的二的整数次幂减三。",
+      "credit": "Peter Bala 在 OEIS A361035 的评论末句提出猜想。固定版本的 Trureturing 定理证明了两个方向，配套档案说明了阶乘商为何总是整数。",
+      "motivation": "Bala 给出的阶乘商数列呈现出有规律的奇数项。只需查看下标加三的二进制表示是否恰有一个非零数位，就可识别所有奇数项。",
+      "statement": "对每个非负整数 $n$，定义 A361035 的第 $n$ 项 $a(n)$ 如下。\n\n$$\na(n)=\\frac{9979200(4n)!}{n!\\,((n+3)!)^3}.\n$$\n\nPeter Bala 猜想，对每个这样的 $n$ 都有\n\n$$\na(n)\\text{ 为奇数}\\quad\\Longleftrightarrow\\quad\n\\exists k\\in\\mathbb{Z}_{\\ge 0},\\quad k\\ge 2\\ \\text{且}\\ n=2^k-3.\n$$",
+      "title": "Peter Bala 的 OEIS A361035 奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-103157-BD2B-bala-a361035-parity",
+  "review_scope": {
+    "boundary_cases": "The first term is the even integer 46200. Exponent two gives index one and the odd term 17325. Every permitted power has value at least four, so natural subtraction is exact.",
+    "correspondence": {
+      "conclusion": "A term is odd exactly when the index is three less than a power of two with exponent at least two.",
+      "correspondence": "The Lean proposition quantifies over all natural indices. Its quotient, oddness predicate, biconditional and existential natural exponent with the stated lower bound match the source.",
+      "definitions": "The numerator is 9979200 times the factorial of four times the index. The denominator is the index factorial times the cube of the factorial of the index plus three.",
+      "hypotheses": "Every nonnegative index is allowed. Exact division for all those indices is established in the cited dossier. The exponent bound belongs to the witness condition.",
+      "reviewer": "site-review-EE44tjcpOay2K-lrGAe9eKCfKaRf9GxCaDbE9YTb4ck",
+      "scope": "The proposition covers the complete parity conjecture. The preceding divisibility assertion supplies the quotient interpretation and is separately attributable to the same OEIS entry.",
+      "source_statement": "The heading of OEIS A361035 defines the sequence and OFFSET starts it at zero. The final sentence of COMMENTS is Peter Bala’s oddness conjecture."
+    },
+    "dependencies": "The target uses Mathlib natural arithmetic and oddness. The fixed Trureturing theorem proves the parity claim, and its companion module establishes exact division for the coefficient and shift used here.",
+    "domains": "Indices are natural numbers including zero. The integer exponents at least two in the source are precisely the permitted natural exponents in Lean.",
+    "nonvacuity": "The listed terms at zero and one demonstrate an even term and an odd term. Index one is realized by the least permitted exponent.",
+    "preparer": "site-publication-e2743d4cfe099a3501aaf4f892624f968fcd3ee8",
+    "reviewer": "site-review-EE44tjcpOay2K-lrGAe9eKCfKaRf9GxCaDbE9YTb4ck",
+    "source_sha256": "b98fa17a9b4b749802b0c0c7c5a7eafcea0055ddfecaf00f6720c9a37bdde5a5",
+    "target_digest": "ddd44f8677f11c07288937ac4b2e1b9d505aeffec17ecf200474bfbf30f03840"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "The final sentence of COMMENTS gives the odd indices as three less than a power of two with exponent at least two. The entry heading gives the factorial quotient. OFFSET gives the zero starting index.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala posed the oddness conjecture in OEIS A361035. Trureturing contributors proved both directions for every natural index in the cited Lean theorem. The fixed dossier gives the divisibility that makes the factorial quotient exact.",
+    "revision": "e2743d4cfe099a3501aaf4f892624f968fcd3ee8",
+    "sha256": "b98fa17a9b4b749802b0c0c7c5a7eafcea0055ddfecaf00f6720c9a37bdde5a5"
+  },
+  "source_digest": "b98fa17a9b4b749802b0c0c7c5a7eafcea0055ddfecaf00f6720c9a37bdde5a5",
+  "sources": {
+    "README.md": {
+      "sha256": "b98fa17a9b4b749802b0c0c7c5a7eafcea0055ddfecaf00f6720c9a37bdde5a5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    Odd (9979200 * (4 * n).factorial / (n.factorial * (n + 3).factorial ^ 3)) ↔\n      ∃ k : ℕ, 2 ≤ k ∧ n = 2 ^ k - 3\n",
+    "state": "preparing",
+    "target_digest": "ddd44f8677f11c07288937ac4b2e1b9d505aeffec17ecf200474bfbf30f03840"
+  },
+  "target_id": "proposition"
+}
